@@ -18,7 +18,15 @@ jobs:
         run: xcodebuild -version
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          curl -sSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          ls -R /tmp/xcodegen | head -20
+          sudo mkdir -p /usr/local/bin/xcodegen-dist
+          sudo cp -R /tmp/xcodegen/xcodegen/* /usr/local/bin/xcodegen-dist/
+          sudo chmod +x /usr/local/bin/xcodegen-dist/xcodegen
+          sudo ln -sf /usr/local/bin/xcodegen-dist/xcodegen /usr/local/bin/xcodegen
+          xcodegen --version
 
       - name: Generate Xcode project
         run: xcodegen generate
